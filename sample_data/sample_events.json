@@ -1,0 +1,208 @@
+[
+  {
+    "event_id": "EVT-1001",
+    "timestamp": "2026-11-14T21:58:12Z",
+    "event_type": "auth",
+    "actor": "a.kulkarni",
+    "action": "login_failed",
+    "target": "vpn-gateway-01",
+    "device": "LAPTOP-FIN-042",
+    "ip_address": "198.51.100.24",
+    "application": "CorpVPN",
+    "severity": "medium",
+    "is_synthetic": true,
+    "metadata": {
+      "reason": "invalid_mfa_token",
+      "attempt": 1
+    }
+  },
+  {
+    "event_id": "EVT-1002",
+    "timestamp": "2026-11-14T21:59:40Z",
+    "event_type": "auth",
+    "actor": "a.kulkarni",
+    "action": "login_success",
+    "target": "vpn-gateway-01",
+    "device": "LAPTOP-FIN-042",
+    "ip_address": "198.51.100.24",
+    "application": "CorpVPN",
+    "severity": "low",
+    "is_synthetic": true,
+    "metadata": {
+      "mfa_verified": true,
+      "session_id": "SES-8841"
+    }
+  },
+  {
+    "event_id": "EVT-1003",
+    "timestamp": "2026-11-14T22:03:18Z",
+    "event_type": "auth",
+    "actor": "a.kulkarni",
+    "action": "role_check",
+    "target": "iam-portal",
+    "device": "LAPTOP-FIN-042",
+    "ip_address": "10.20.4.15",
+    "application": "IAMConsole",
+    "severity": "low",
+    "is_synthetic": true,
+    "metadata": {
+      "session_id": "SES-8841",
+      "requested_scope": "finance-reports-ro"
+    }
+  },
+  {
+    "event_id": "EVT-1004",
+    "timestamp": "2026-11-14T22:06:51Z",
+    "event_type": "database",
+    "actor": "a.kulkarni",
+    "action": "query_executed",
+    "target": "db://payroll_archive_2026",
+    "device": "LAPTOP-FIN-042",
+    "ip_address": "10.20.4.15",
+    "application": "SQLWorkbench",
+    "severity": "medium",
+    "is_synthetic": true,
+    "metadata": {
+      "session_id": "SES-8841",
+      "rows_returned": 1480
+    }
+  },
+  {
+    "event_id": "EVT-1005",
+    "timestamp": "2026-11-14T22:09:27Z",
+    "event_type": "file_access",
+    "actor": "a.kulkarni",
+    "action": "file_read",
+    "target": "/shared/finance/Q4_vendor_contracts.pdf",
+    "device": "LAPTOP-FIN-042",
+    "ip_address": "10.20.4.15",
+    "application": "FileSharePortal",
+    "severity": "medium",
+    "is_synthetic": true,
+    "metadata": {
+      "session_id": "SES-8841",
+      "bytes_read": 4218880
+    }
+  },
+  {
+    "event_id": "EVT-1006",
+    "timestamp": "2026-11-14T22:12:04Z",
+    "event_type": "file_access",
+    "actor": "a.kulkarni",
+    "action": "archive_created",
+    "target": "/tmp/q4_bundle_export.zip",
+    "device": "LAPTOP-FIN-042",
+    "ip_address": "10.20.4.15",
+    "application": "ArchiveTool",
+    "severity": "high",
+    "is_synthetic": true,
+    "metadata": {
+      "session_id": "SES-8841",
+      "source_items": 4,
+      "size_mb": 38.4
+    }
+  },
+  {
+    "event_id": "EVT-1007",
+    "timestamp": "2026-11-14T22:14:33Z",
+    "event_type": "network",
+    "actor": "a.kulkarni",
+    "action": "file_upload",
+    "target": "https://storage.example-external.invalid/drop/8841",
+    "device": "LAPTOP-FIN-042",
+    "ip_address": "10.20.4.15",
+    "application": "Browser",
+    "severity": "critical",
+    "is_synthetic": true,
+    "metadata": {
+      "session_id": "SES-8841",
+      "file": "q4_bundle_export.zip",
+      "bytes_sent": 40265318
+    }
+  },
+  {
+    "event_id": "EVT-1008",
+    "timestamp": "2026-11-14T22:15:02Z",
+    "event_type": "alert",
+    "actor": "dlp-monitor",
+    "action": "policy_triggered",
+    "target": "DLP-RULE-EXFIL-09",
+    "device": "PROXY-EDGE-02",
+    "ip_address": "10.20.4.15",
+    "application": "EnterpriseDLP",
+    "severity": "critical",
+    "is_synthetic": true,
+    "metadata": {
+      "related_event_id": "EVT-1007",
+      "matched_policy": "Restricted Archive External Upload"
+    }
+  },
+  {
+    "event_id": "EVT-1009",
+    "timestamp": "2026-11-14T22:17:19Z",
+    "event_type": "file_access",
+    "actor": "a.kulkarni",
+    "action": "file_delete",
+    "target": "/tmp/q4_bundle_export.zip",
+    "device": "LAPTOP-FIN-042",
+    "ip_address": "10.20.4.15",
+    "application": "ArchiveTool",
+    "severity": "high",
+    "is_synthetic": true,
+    "metadata": {
+      "session_id": "SES-8841",
+      "permanent": false
+    }
+  },
+  {
+    "event_id": "EVT-1010",
+    "timestamp": "2026-11-14T22:18:45Z",
+    "event_type": "auth",
+    "actor": "a.kulkarni",
+    "action": "logout",
+    "target": "vpn-gateway-01",
+    "device": "LAPTOP-FIN-042",
+    "ip_address": "198.51.100.24",
+    "application": "CorpVPN",
+    "severity": "low",
+    "is_synthetic": true,
+    "metadata": {
+      "session_id": "SES-8841",
+      "duration_minutes": 19
+    }
+  },
+  {
+    "event_id": "EVT-1011",
+    "timestamp": "2026-11-14T22:22:10Z",
+    "event_type": "process",
+    "actor": "soc-automation",
+    "action": "session_revoked",
+    "target": "a.kulkarni",
+    "device": "IAM-CTRL-01",
+    "ip_address": "10.10.0.5",
+    "application": "SOAREngine",
+    "severity": "medium",
+    "is_synthetic": true,
+    "metadata": {
+      "triggered_by_alert": "EVT-1008",
+      "action_note": "Temporary token revocation pending analyst review"
+    }
+  },
+  {
+    "event_id": "EVT-1012",
+    "timestamp": "2026-11-14T22:25:00Z",
+    "event_type": "alert",
+    "actor": "soc-analyst-01",
+    "action": "case_opened",
+    "target": "INV-2026-001",
+    "device": "SOC-WS-07",
+    "ip_address": "10.10.1.19",
+    "application": "ChronoGraph",
+    "severity": "medium",
+    "is_synthetic": true,
+    "metadata": {
+      "linked_events": ["EVT-1001", "EVT-1006", "EVT-1007", "EVT-1008", "EVT-1009"],
+      "status": "open"
+    }
+  }
+]
