@@ -39,7 +39,7 @@
 ---
 
 ### Day 2 — 2026-12-21 (Folder structure and architecture)
-**Status:** Ready for commit approval (not committed yet)
+**Status:** Committed & pushed (`54618b9` on `Aniket1`)
 
 **Completed:**
 - Created modular `frontend/src/` structure (`components/`, `pages/`, `layouts/`, `services/`, `hooks/`, `assets/`).
@@ -49,25 +49,48 @@
 - Created `documentation/ROADMAP.md` detailing the 20-day implementation and commit schedule.
 - Created `sample_data/README.md` and `sample_data/sample_events.json` (12 validated synthetic forensic events for demo and testing).
 
+**Commit Status:** `1 / 1` commit used on `2026-12-21` (`54618b9` — `Initial project setup`).
+
+---
+
+### Day 3 — 2026-12-23 (React + Vite frontend setup)
+**Status:** Verified and committed (`Day 3: Setup React frontend with Vite` on `Aniket1`)
+
+**Completed:**
+- Configured Vite + React 18 + Tailwind CSS v4 (`@tailwindcss/vite`) + React Router v6 + `lucide-react` inside `frontend/`.
+- Configured `envDir: '..'` in `frontend/vite.config.js` so Vite reads environment variables from the single root `.env`.
+- Created CSS design tokens and working dark/light theme support (`frontend/src/index.css` + `frontend/src/hooks/useTheme.js`).
+- Added honest runtime config (`frontend/src/services/config.js`) marking `Demo Mode` and `Synthetic Data`.
+- Created reusable `StatusBadge` component (`frontend/src/components/StatusBadge.jsx`).
+- Built responsive `BaseLayout` with working navigation (`Overview`, `Roadmap`) and theme toggle.
+- Built `HomePage` (architecture readiness & forensic goals), `RoadmapPage` (20-day milestones), and `NotFoundPage` (404 handler).
+- Removed obsolete `.gitkeep` files from populated `frontend/src/` subfolders.
+- Updated `README.md` with frontend quick-start instructions.
+
+**Verification:**
+- `npm --prefix frontend install`: succeeded (84 packages added).
+- `npm --prefix frontend run build`: succeeded (`dist/` built in 5.29s, 0 errors).
+- `vite dev` smoke test: `http://127.0.0.1:5173/` returned `HTTP 200` and rendered `ChronoGraph` HTML shell.
+
 **Pending:**
-- Review and approve Day 2 commit (`Day 2: Create frontend and backend structure`).
-- Day 3: Setup React + Vite + Tailwind + Router frontend (`http://localhost:5173`).
+- Day 4: Dashboard layout and sidebar navigation shell.
+- Day 5: Dashboard KPI cards and Recharts analytics visualizations.
 - Install Python 3.12 before Day 6 backend setup.
 - Decide Neo4j hosting option (AuraDB Free, Neo4j Desktop, or Docker Desktop) before Day 11.
 
 **Bugs / Blockers:**
-- None in repository files.
-- Environment prerequisite: Python 3.12 not yet installed on PATH (not blocking Days 2–5 frontend work, required by Day 6).
+- Environment prerequisite: Python 3.12 not yet installed on PATH (not blocking Days 3–5 frontend work, required by Day 6).
+- Note: `npm audit` reported 2 dependency advisories (1 moderate, 1 high) in the transitive tree; not forced to avoid breaking changes on Day 3.
 
-**Commit Status:** `0 / 1` commit used on `2026-12-21` (awaiting explicit commit confirmation).
+**Commit Status:** `1 / 1` commit used on `2026-12-23` (`Day 3: Setup React frontend with Vite`).
 
 ---
 
 ## Roadmap Tracker
 
 - [x] Day 1: Project initialization and Git setup (`bad14b8`)
-- [~] Day 2: Folder structure and architecture
-- [ ] Day 3: React + Vite frontend setup
+- [x] Day 2: Folder structure and architecture (`54618b9`)
+- [x] Day 3: React + Vite frontend setup
 - [ ] Day 4: Dashboard layout and sidebar
 - [ ] Day 5: Dashboard cards and analytics
 - [ ] Day 6: FastAPI backend setup

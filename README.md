@@ -60,7 +60,17 @@ FastAPI Backend (Python + Pydantic)
 
 ## Development Status
 
-Currently on **Day 1: Initial project setup** (Git repository initialized, foundational config and documentation created). Application code starts from Day 2 onward following the 20-day roadmap tracked in [DEVELOPMENT_LOG.md](DEVELOPMENT_LOG.md).
+Currently on **Day 3: Setup React frontend with Vite**. The React + Vite + Tailwind CSS v4 + React Router shell is runnable locally in `frontend/`. Backend, databases, and GraphRAG follow the 20-day roadmap tracked in [DEVELOPMENT_LOG.md](DEVELOPMENT_LOG.md).
+
+### Quick Start (Frontend)
+
+```powershell
+cd frontend
+npm install
+npm run dev
+```
+
+Open `http://localhost:5173` in your browser.
 
 ---
 
