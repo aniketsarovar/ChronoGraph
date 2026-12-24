@@ -4,8 +4,8 @@ import { StatusBadge } from '../components/StatusBadge';
 const MILESTONES = [
   { day: 1, title: 'Project initialization and Git setup', status: 'done' },
   { day: 2, title: 'Folder structure and architecture docs', status: 'done' },
-  { day: 3, title: 'React + Vite + Tailwind frontend setup', status: 'current' },
-  { day: 4, title: 'Dashboard layout and sidebar navigation', status: 'pending' },
+  { day: 3, title: 'React + Vite + Tailwind frontend setup', status: 'done' },
+  { day: 4, title: 'Dashboard layout and sidebar navigation', status: 'current' },
   { day: 5, title: 'Dashboard cards and Recharts analytics', status: 'pending' },
   { day: 6, title: 'FastAPI backend & SQLite setup', status: 'pending' },
   { day: 7, title: 'Initial REST API endpoints & auth', status: 'pending' },
@@ -28,9 +28,9 @@ export function RoadmapPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
+        <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">
           20-Day Development Roadmap
-        </h1>
+        </h2>
         <p className="mt-1 text-sm text-[var(--cg-text-muted)]">
           Incremental milestone plan following the rule of maximum 1 genuine Git commit
           per local calendar day.

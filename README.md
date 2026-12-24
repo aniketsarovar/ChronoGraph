@@ -60,7 +60,7 @@ FastAPI Backend (Python + Pydantic)
 
 ## Development Status
 
-Currently on **Day 3: Setup React frontend with Vite**. The React + Vite + Tailwind CSS v4 + React Router shell is runnable locally in `frontend/`. Backend, databases, and GraphRAG follow the 20-day roadmap tracked in [DEVELOPMENT_LOG.md](DEVELOPMENT_LOG.md).
+Currently on **Day 4: Create dashboard layout and sidebar**. The responsive dashboard shell (`DashboardLayout`, collapsible `Sidebar`, `Topbar` with breadcrumb & theme toggle, and honest preview routes for upcoming modules) is runnable locally in `frontend/`. Analytics cards, backend APIs, databases, and GraphRAG follow the 20-day roadmap tracked in [DEVELOPMENT_LOG.md](DEVELOPMENT_LOG.md).
 
 ### Quick Start (Frontend)
 

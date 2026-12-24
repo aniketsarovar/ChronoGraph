@@ -10,6 +10,6 @@ export const APP_CONFIG = {
   backendStatus: 'pending', // Scheduled for Day 6 (FastAPI initialization)
   aiMode: 'demo', // Clearly flagged Demo Mode until LLM provider is configured
   dataClassification: 'synthetic',
-  currentDay: 3,
+  currentDay: 4,
   totalDays: 20,
 };

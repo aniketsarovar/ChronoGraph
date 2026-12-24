@@ -54,7 +54,7 @@
 ---
 
 ### Day 3 — 2026-12-23 (React + Vite frontend setup)
-**Status:** Verified and committed (`Day 3: Setup React frontend with Vite` on `Aniket1`)
+**Status:** Committed & pushed (`e1d7497` on `Aniket1`)
 
 **Completed:**
 - Configured Vite + React 18 + Tailwind CSS v4 (`@tailwindcss/vite`) + React Router v6 + `lucide-react` inside `frontend/`.
@@ -72,17 +72,36 @@
 - `npm --prefix frontend run build`: succeeded (`dist/` built in 5.29s, 0 errors).
 - `vite dev` smoke test: `http://127.0.0.1:5173/` returned `HTTP 200` and rendered `ChronoGraph` HTML shell.
 
+**Commit Status:** `1 / 1` commit used on `2026-12-23` (`e1d7497` — `Day 3: Setup React frontend with Vite`).
+
+---
+
+### Day 4 — 2026-12-24 (Dashboard layout and sidebar)
+**Status:** Verified and committed (`Day 4: Create dashboard layout and sidebar` on `Aniket1`)
+
+**Completed:**
+- Created centralized navigation configuration (`frontend/src/services/navigation.js`) as the single source of truth for sidebar groups (`Core`, `Investigation`, `AI & Insights`, `System`), topbar titles, and planned module metadata.
+- Built responsive `Sidebar` component (`frontend/src/components/Sidebar.jsx`) with grouped links, active-route highlight, desktop collapsed rail mode, mobile slide-over drawer, target roadmap badges, and bottom `Demo Mode` indicator.
+- Built sticky `Topbar` component (`frontend/src/components/Topbar.jsx`) with mobile drawer button, desktop sidebar collapse toggle, dynamic route breadcrumb/title, `Demo Mode` / `Synthetic Data` badges, and theme switcher.
+- Built `DashboardLayout` (`frontend/src/layouts/DashboardLayout.jsx`) with `localStorage`-persisted sidebar state, auto-close on mobile route change, and `Escape` key handler; replaced obsolete `BaseLayout.jsx`.
+- Created honest `ModulePreviewPage` (`frontend/src/pages/ModulePreviewPage.jsx`) so every sidebar route (`/events`, `/ingestion`, `/timeline`, `/graph`, `/investigations`, `/chatbot`, `/reports`) works cleanly with zero fake data or dead buttons.
+- Updated `App.jsx`, `HomePage.jsx`, `RoadmapPage.jsx`, `config.js`, and `README.md` to reflect Day 4 progress.
+- Normalized heading hierarchy (`Topbar` holds page `h1`, page sections use `h2`).
+
+**Verification:**
+- `npm --prefix frontend run build`: succeeded (`dist/` built in 5.66s, 0 errors; `index-Dw-Jr9wq.css` 25.15 kB, `index-CGyEZJtk.js` 205.74 kB).
+- `vite dev` smoke test: all 9 routes (`/`, `/events`, `/ingestion`, `/timeline`, `/graph`, `/investigations`, `/chatbot`, `/reports`, `/roadmap`) returned `HTTP 200` and served the `ChronoGraph` HTML shell. (Note: Vite logged a transient OneDrive/sandbox `EPERM` when cleaning `node_modules/.vite/deps_temp_*`, while continuing to serve requests normally.)
+
 **Pending:**
-- Day 4: Dashboard layout and sidebar navigation shell.
 - Day 5: Dashboard KPI cards and Recharts analytics visualizations.
 - Install Python 3.12 before Day 6 backend setup.
 - Decide Neo4j hosting option (AuraDB Free, Neo4j Desktop, or Docker Desktop) before Day 11.
 
 **Bugs / Blockers:**
-- Environment prerequisite: Python 3.12 not yet installed on PATH (not blocking Days 3–5 frontend work, required by Day 6).
-- Note: `npm audit` reported 2 dependency advisories (1 moderate, 1 high) in the transitive tree; not forced to avoid breaking changes on Day 3.
+- Environment prerequisite: Python 3.12 not yet installed on PATH (not blocking Days 4–5 frontend work, required by Day 6).
+- Note: `npm audit` transitive advisories noted on Day 3 remain unforced to avoid breaking changes.
 
-**Commit Status:** `1 / 1` commit used on `2026-12-23` (`Day 3: Setup React frontend with Vite`).
+**Commit Status:** `1 / 1` commit used on `2026-12-24` (`Day 4: Create dashboard layout and sidebar`).
 
 ---
 
@@ -90,8 +109,8 @@
 
 - [x] Day 1: Project initialization and Git setup (`bad14b8`)
 - [x] Day 2: Folder structure and architecture (`54618b9`)
-- [x] Day 3: React + Vite frontend setup
-- [ ] Day 4: Dashboard layout and sidebar
+- [x] Day 3: React + Vite frontend setup (`e1d7497`)
+- [x] Day 4: Dashboard layout and sidebar
 - [ ] Day 5: Dashboard cards and analytics
 - [ ] Day 6: FastAPI backend setup
 - [ ] Day 7: Initial REST API endpoints

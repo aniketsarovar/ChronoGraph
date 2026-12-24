@@ -17,7 +17,7 @@ const ARCHITECTURE_LAYERS = [
   {
     title: 'React + Vite Frontend',
     role: 'Investigation UI, timeline views, interactive React Flow graph explorer, and chatbot.',
-    status: 'In Progress (Day 3)',
+    status: 'In Progress (Day 4)',
     badgeVariant: 'success',
     icon: Timer,
   },
@@ -72,7 +72,7 @@ export function HomePage() {
     <div className="space-y-8">
       <section className="rounded-2xl border border-[var(--cg-border)] bg-[var(--cg-surface)] p-6 shadow-sm sm:p-8">
         <div className="flex flex-wrap items-center gap-2">
-          <StatusBadge variant="success">Day 3 · Frontend Initialized</StatusBadge>
+          <StatusBadge variant="success">Day 4 · Dashboard Shell Ready</StatusBadge>
           <StatusBadge variant="warning" icon={FlaskConical}>
             Demo Mode (Backend Pending)
           </StatusBadge>
@@ -81,9 +81,9 @@ export function HomePage() {
           </StatusBadge>
         </div>
 
-        <h1 className="mt-4 text-3xl font-bold tracking-tight sm:text-4xl">
+        <h2 className="mt-4 text-3xl font-bold tracking-tight sm:text-4xl">
           ChronoGraph
-        </h1>
+        </h2>
         <p className="mt-1 text-base font-medium text-sky-600 dark:text-sky-400">
           {APP_CONFIG.subtitle}
         </p>
@@ -160,10 +160,10 @@ export function HomePage() {
           </div>
 
           <div className="rounded-lg border border-amber-500/30 bg-amber-500/10 p-3.5 text-xs leading-relaxed text-amber-800 dark:text-amber-200">
-            <strong className="font-semibold">Honest Status:</strong> Live API calls,
-            Neo4j graphs, ChromaDB embeddings, and LLM chat are not connected yet. The
-            full dashboard sidebar and navigation shell will be added in{' '}
-            <strong>Day 4</strong>.
+            <strong className="font-semibold">Honest Status:</strong> The responsive
+            dashboard shell, sidebar navigation, and route map are live. KPI cards and
+            Recharts analytics are scheduled for <strong>Day 5</strong>, followed by the
+            FastAPI backend on <strong>Day 6</strong>.
           </div>
         </aside>
       </section>
