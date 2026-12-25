@@ -60,7 +60,7 @@ FastAPI Backend (Python + Pydantic)
 
 ## Development Status
 
-Currently on **Day 4: Create dashboard layout and sidebar**. The responsive dashboard shell (`DashboardLayout`, collapsible `Sidebar`, `Topbar` with breadcrumb & theme toggle, and honest preview routes for upcoming modules) is runnable locally in `frontend/`. Analytics cards, backend APIs, databases, and GraphRAG follow the 20-day roadmap tracked in [DEVELOPMENT_LOG.md](DEVELOPMENT_LOG.md).
+Currently on **Day 5: Add dashboard cards and analytics**. The frontend includes the responsive dashboard shell, a `DraggableWidgetGrid` (`motion/react`) with persistent layout ordering, and interactive analytics widgets powered by **Recharts** using the shared synthetic dataset (`sample_data/sample_events.json`). Backend APIs, databases, and GraphRAG follow the 20-day roadmap tracked in [DEVELOPMENT_LOG.md](DEVELOPMENT_LOG.md).
 
 ### Quick Start (Frontend)
 

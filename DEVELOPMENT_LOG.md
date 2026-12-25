@@ -101,7 +101,35 @@
 - Environment prerequisite: Python 3.12 not yet installed on PATH (not blocking Days 4–5 frontend work, required by Day 6).
 - Note: `npm audit` transitive advisories noted on Day 3 remain unforced to avoid breaking changes.
 
-**Commit Status:** `1 / 1` commit used on `2026-12-24` (`Day 4: Create dashboard layout and sidebar`).
+**Commit Status:** `1 / 1` commit used on `2026-12-24` (`0110c6d` — `Day 4: Create dashboard layout and sidebar`).
+
+---
+
+### Day 5 — 2026-12-25 (Dashboard cards and analytics)
+**Status:** Verified and committed (`Day 5: Add dashboard cards and analytics` on `Aniket1`)
+
+**Completed:**
+- Removed the in-app Roadmap page (`RoadmapPage.jsx`), sidebar group (`System -> Roadmap`), `/roadmap` route, and Roadmap CTA buttons per user request (`documentation/ROADMAP.md` retained for project docs).
+- Added shadcn/21st.dev Tailwind v4 `@theme inline` token mappings (`--color-background`, `--color-card`, `--color-border`, `--color-foreground`, `--color-muted-foreground`, `--color-ring`) in `frontend/src/index.css` with a refined dark monochrome palette.
+- Installed `motion` and integrated `DraggableWidgetGrid` (`frontend/src/components/ui/draggable-widget-grid.jsx`, adapted from `@carolinaraulino` on 21st.dev to React + Vite JS) with gap-free tiling, keyboard (`Alt + Arrow`) and touch long-press support, `Arranging / Locked` toggle, `Reset Layout`, and `localStorage` persistence.
+- Enabled reading the shared synthetic dataset (`server.fs.allow: ['..']` in `frontend/vite.config.js`) and added `frontend/src/services/sampleAnalytics.js` (single source of truth from `sample_data/sample_events.json`).
+- Installed `recharts` and built 8 honest ChronoGraph bento widgets (`frontend/src/components/DashboardWidgets.jsx`): interactive Recharts `Synthetic Events` bar chart with custom tooltip, `System Mode` (`Demo Mode`), `Entities`, `Severity`, `Recent Events`, `Event Types`, `Architecture`, and `Sample Sequence`.
+- Updated `HomePage.jsx`, `NotFoundPage.jsx`, `config.js` (`currentDay: 5`), and `README.md`.
+
+**Verification:**
+- `npm --prefix frontend install recharts`: succeeded (`+38 packages`).
+- `npm --prefix frontend run build`: succeeded (`dist/` built in 21.76s, 0 errors; `index-DJw_WKh1.js` 748.95 kB — Rollup >500 kB chunk note logged for later code-splitting).
+- `vite dev` smoke test: all 8 routes (`/`, `/events`, `/ingestion`, `/timeline`, `/graph`, `/investigations`, `/chatbot`, `/reports`) returned `HTTP 200` and served the `ChronoGraph` HTML shell.
+
+**Pending:**
+- Day 6: Install Python 3.12 and initialize FastAPI backend + SQLite connection.
+- Decide Neo4j hosting option (AuraDB Free, Neo4j Desktop, or Docker Desktop) before Day 11.
+
+**Bugs / Blockers:**
+- Environment prerequisite: Python 3.12 not yet installed on PATH (required starting Day 6).
+- Note: `npm audit` transitive advisories (1 moderate, 1 high) remain unforced to avoid breaking changes.
+
+**Commit Status:** `1 / 1` commit used on `2026-12-25` (`Day 5: Add dashboard cards and analytics`).
 
 ---
 
@@ -110,8 +138,8 @@
 - [x] Day 1: Project initialization and Git setup (`bad14b8`)
 - [x] Day 2: Folder structure and architecture (`54618b9`)
 - [x] Day 3: React + Vite frontend setup (`e1d7497`)
-- [x] Day 4: Dashboard layout and sidebar
-- [ ] Day 5: Dashboard cards and analytics
+- [x] Day 4: Dashboard layout and sidebar (`0110c6d`)
+- [x] Day 5: Dashboard cards and analytics
 - [ ] Day 6: FastAPI backend setup
 - [ ] Day 7: Initial REST API endpoints
 - [ ] Day 8: Event management module

@@ -8,5 +8,9 @@ export default defineConfig({
   server: {
     port: 5173,
     strictPort: true,
+    fs: {
+      // Allow importing shared synthetic dataset from ../sample_data
+      allow: ['..'],
+    },
   },
 });

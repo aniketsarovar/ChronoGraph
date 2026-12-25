@@ -5,7 +5,6 @@ import {
   FileBarChart2,
   FolderKanban,
   LayoutDashboard,
-  Map,
   Share2,
   Upload,
 } from 'lucide-react';
@@ -151,20 +150,6 @@ export const NAV_GROUPS = [
           'Include traceable event IDs and source document references',
           'Export investigation data as CSV and PDF',
         ],
-      },
-    ],
-  },
-  {
-    id: 'system',
-    label: 'System',
-    items: [
-      {
-        path: '/roadmap',
-        label: 'Roadmap',
-        shortLabel: 'Roadmap',
-        icon: Map,
-        status: 'active',
-        description: '20-day incremental milestone plan and daily commit tracker.',
       },
     ],
   },

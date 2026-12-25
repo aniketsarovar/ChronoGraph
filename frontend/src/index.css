@@ -2,6 +2,18 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* Map shadcn/21st.dev semantic tokens onto ChronoGraph theme variables */
+@theme inline {
+  --color-background: var(--cg-bg);
+  --color-foreground: var(--cg-text);
+  --color-card: var(--cg-surface);
+  --color-card-foreground: var(--cg-text);
+  --color-muted: var(--cg-surface-muted);
+  --color-muted-foreground: var(--cg-text-muted);
+  --color-border: var(--cg-border);
+  --color-ring: var(--cg-ring);
+}
+
 @layer base {
   :root {
     color-scheme: light;
@@ -10,19 +22,22 @@
     --cg-surface-muted: #f1f5f9;
     --cg-border: #e2e8f0;
     --cg-text: #0f172a;
-    --cg-text-muted: #475569;
+    --cg-text-muted: #64748b;
     --cg-accent: #0284c7;
+    --cg-ring: #0f172a;
   }
 
   .dark {
     color-scheme: dark;
-    --cg-bg: #020617;
-    --cg-surface: #0f172a;
-    --cg-surface-muted: #1e293b;
-    --cg-border: #1e293b;
-    --cg-text: #f1f5f9;
-    --cg-text-muted: #94a3b8;
+    /* Refined dark monochrome palette inspired by Resend / Framer / ZeroTier */
+    --cg-bg: #09090b;
+    --cg-surface: #111114;
+    --cg-surface-muted: #18181b;
+    --cg-border: #27272a;
+    --cg-text: #fafafa;
+    --cg-text-muted: #a1a1aa;
     --cg-accent: #38bdf8;
+    --cg-ring: #d4d4d8;
   }
 
   body {

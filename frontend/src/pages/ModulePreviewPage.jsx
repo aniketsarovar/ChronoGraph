@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowLeft, CalendarClock, Layers, Map } from 'lucide-react';
+import { ArrowLeft, CalendarClock, Layers } from 'lucide-react';
 import { StatusBadge } from '../components/StatusBadge';
 
 /**
@@ -38,13 +38,6 @@ export function ModulePreviewPage({ moduleItem }) {
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             Back to Dashboard
-          </Link>
-          <Link
-            to="/roadmap"
-            className="inline-flex items-center gap-2 rounded-lg border border-[var(--cg-border)] bg-[var(--cg-surface-muted)] px-4 py-2 text-sm font-medium text-[var(--cg-text)] transition-colors hover:bg-slate-200 dark:hover:bg-slate-700"
-          >
-            <Map className="h-4 w-4" aria-hidden="true" />
-            View Full Roadmap
           </Link>
         </div>
       </section>
