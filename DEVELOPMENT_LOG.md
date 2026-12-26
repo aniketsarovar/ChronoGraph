@@ -14,7 +14,7 @@
 | Git | `2.56.1.windows.1` (active branch `Aniket1`, remote `origin/Aniket1`) |
 | Git identity | Configured (`Aniket Sarovar <aniketsarovar2@gmail.com>`) |
 | Node.js / npm | Node `v26.13.1`, npm `11.20.0` |
-| Python | Windows Store alias only (`0.0.0.0`) — Python 3.12 needs installation before Day 6 |
+| Python | CPython `3.12.16` installed via `uv` (`backend/.venv`, created on Day 6) |
 | Docker | Not installed (optional; Neo4j AuraDB Free / Neo4j Desktop remain alternatives) |
 
 **Known Setup Note:** Workspace sits inside `OneDrive`. Ensure `node_modules/`, `.venv/`, and local database files stay ignored in `.gitignore` (and consider pausing OneDrive sync or relocating outside OneDrive if file-locking occurs).
@@ -129,7 +129,36 @@
 - Environment prerequisite: Python 3.12 not yet installed on PATH (required starting Day 6).
 - Note: `npm audit` transitive advisories (1 moderate, 1 high) remain unforced to avoid breaking changes.
 
-**Commit Status:** `1 / 1` commit used on `2026-12-25` (`Day 5: Add dashboard cards and analytics`).
+**Commit Status:** `1 / 1` commit used on `2026-12-25` (`4eb09f6` — `Day 5: Add dashboard cards and analytics`).
+
+---
+
+### Day 6 — 2026-12-26 (FastAPI backend setup)
+**Status:** Verified and committed (`Day 6: Initialize FastAPI backend` on `Aniket1`)
+
+**Completed:**
+- Installed CPython `3.12.16` via `uv` (`uv python install 3.12`) and created isolated virtual environment `backend/.venv`.
+- Added `backend/requirements.txt` (`fastapi`, `uvicorn[standard]`, `pydantic`, `pydantic-settings`, `python-dotenv`, `httpx`, `pytest`) and installed 29 resolved packages.
+- Created `backend/app/core/config.py` using `pydantic-settings` to load environment variables from root `.env` with automatic `Demo Mode` enforcement when no API key is configured.
+- Created `backend/app/core/database.py` with SQLite connection helper, idempotent schema initialization (`users`, `events`, `investigations`, `investigation_events`, `documents`), and table count health probe.
+- Created `backend/app/api/health.py` (`GET /api/health`) returning honest status for SQLite, Neo4j, ChromaDB, and LLM/Demo Mode.
+- Created `backend/app/main.py` with FastAPI lifespan DB init, CORS middleware, root `/` info route, and `/api` router mount.
+- Added automated smoke tests in `backend/tests/test_health.py` using isolated temporary SQLite databases.
+- Removed obsolete `.gitkeep` placeholders from populated `backend/` directories (`app/api/`, `app/core/`, `tests/`).
+- Updated `README.md` with backend run, Swagger docs, and `pytest` instructions.
+
+**Verification:**
+- `backend/.venv/Scripts/python.exe -m pytest -v`: **`2 passed, 1 warning in 4.57s`** (`test_root_endpoint`, `test_health_endpoint_reports_sqlite_and_pending_services`).
+- Live `uvicorn app.main:app --app-dir backend --port 8000` smoke test: `GET /api/health` returned `200 OK` (`sqlite: connected`, `demo_mode: true`, `neo4j/chromadb: not_configured`) and `GET /` returned `200 OK`.
+
+**Pending:**
+- Day 7: Initial REST API endpoints (auth, events read/seed from synthetic dataset, connect frontend health status).
+- Decide Neo4j hosting option (AuraDB Free, Neo4j Desktop, or Docker Desktop) before Day 11.
+
+**Bugs / Blockers:**
+- None blocking. Note: Starlette emitted a deprecation warning recommending `httpx2` with `TestClient` (tests pass cleanly).
+
+**Commit Status:** `1 / 1` commit used on `2026-12-26` (`Day 6: Initialize FastAPI backend`).
 
 ---
 
@@ -139,8 +168,8 @@
 - [x] Day 2: Folder structure and architecture (`54618b9`)
 - [x] Day 3: React + Vite frontend setup (`e1d7497`)
 - [x] Day 4: Dashboard layout and sidebar (`0110c6d`)
-- [x] Day 5: Dashboard cards and analytics
-- [ ] Day 6: FastAPI backend setup
+- [x] Day 5: Dashboard cards and analytics (`4eb09f6`)
+- [x] Day 6: FastAPI backend setup
 - [ ] Day 7: Initial REST API endpoints
 - [ ] Day 8: Event management module
 - [ ] Day 9: CSV and JSON ingestion

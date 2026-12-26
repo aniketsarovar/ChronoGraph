@@ -60,7 +60,7 @@ FastAPI Backend (Python + Pydantic)
 
 ## Development Status
 
-Currently on **Day 5: Add dashboard cards and analytics**. The frontend includes the responsive dashboard shell, a `DraggableWidgetGrid` (`motion/react`) with persistent layout ordering, and interactive analytics widgets powered by **Recharts** using the shared synthetic dataset (`sample_data/sample_events.json`). Backend APIs, databases, and GraphRAG follow the 20-day roadmap tracked in [DEVELOPMENT_LOG.md](DEVELOPMENT_LOG.md).
+Currently on **Day 6: Initialize FastAPI backend**. Both the React + Vite frontend (`frontend/`) and the FastAPI + SQLite backend (`backend/`) are runnable locally. REST CRUD endpoints, Neo4j, ChromaDB, and GraphRAG follow the 20-day roadmap tracked in [DEVELOPMENT_LOG.md](DEVELOPMENT_LOG.md).
 
 ### Quick Start (Frontend)
 
@@ -71,6 +71,19 @@ npm run dev
 ```
 
 Open `http://localhost:5173` in your browser.
+
+### Quick Start (Backend — Python 3.12 via `uv`)
+
+```powershell
+uv venv --python 3.12 backend/.venv
+uv pip install --python backend/.venv/Scripts/python.exe -r backend/requirements.txt
+cd backend
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --reload --port 8000
+```
+
+- Health Check: `http://127.0.0.1:8000/api/health`
+- Interactive Swagger Docs: `http://127.0.0.1:8000/docs`
+- Run Tests: `.\.venv\Scripts\python.exe -m pytest` (inside `backend/`)
 
 ---
 

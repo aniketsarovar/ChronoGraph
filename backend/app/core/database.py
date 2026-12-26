@@ -1,0 +1,106 @@
+"""SQLite connection helper and idempotent schema initialization.
+
+Matches the relational design documented in documentation/ARCHITECTURE.md.
+"""
+
+import sqlite3
+from pathlib import Path
+from typing import Dict, Tuple
+
+from app.core.config import get_settings
+
+SCHEMA_SQL = """
+CREATE TABLE IF NOT EXISTS users (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    full_name TEXT NOT NULL,
+    email TEXT NOT NULL UNIQUE,
+    password_hash TEXT NOT NULL,
+    role TEXT NOT NULL DEFAULT 'investigator',
+    created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ', 'now'))
+);
+
+CREATE TABLE IF NOT EXISTS events (
+    id TEXT PRIMARY KEY,
+    timestamp TEXT NOT NULL,
+    event_type TEXT NOT NULL,
+    actor TEXT NOT NULL,
+    action TEXT NOT NULL,
+    target TEXT NOT NULL,
+    device TEXT,
+    ip_address TEXT,
+    application TEXT,
+    severity TEXT NOT NULL DEFAULT 'low',
+    metadata_json TEXT NOT NULL DEFAULT '{}',
+    is_synthetic INTEGER NOT NULL DEFAULT 1,
+    created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ', 'now'))
+);
+
+CREATE INDEX IF NOT EXISTS idx_events_timestamp ON events(timestamp);
+CREATE INDEX IF NOT EXISTS idx_events_actor ON events(actor);
+CREATE INDEX IF NOT EXISTS idx_events_type ON events(event_type);
+
+CREATE TABLE IF NOT EXISTS investigations (
+    id TEXT PRIMARY KEY,
+    title TEXT NOT NULL,
+    description TEXT NOT NULL DEFAULT '',
+    status TEXT NOT NULL DEFAULT 'open',
+    created_by TEXT,
+    findings_summary TEXT NOT NULL DEFAULT '',
+    created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ', 'now')),
+    updated_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ', 'now'))
+);
+
+CREATE TABLE IF NOT EXISTS investigation_events (
+    investigation_id TEXT NOT NULL,
+    event_id TEXT NOT NULL,
+    PRIMARY KEY (investigation_id, event_id),
+    FOREIGN KEY (investigation_id) REFERENCES investigations(id) ON DELETE CASCADE,
+    FOREIGN KEY (event_id) REFERENCES events(id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS documents (
+    id TEXT PRIMARY KEY,
+    filename TEXT NOT NULL,
+    file_type TEXT NOT NULL,
+    content_hash TEXT,
+    chunk_count INTEGER NOT NULL DEFAULT 0,
+    ingestion_status TEXT NOT NULL DEFAULT 'pending',
+    is_synthetic INTEGER NOT NULL DEFAULT 1,
+    created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ', 'now'))
+);
+"""
+
+
+def get_db_connection(db_path: Path | None = None) -> sqlite3.Connection:
+    target = db_path or get_settings().resolved_sqlite_path
+    target.parent.mkdir(parents=True, exist_ok=True)
+    conn = sqlite3.connect(str(target))
+    conn.row_factory = sqlite3.Row
+    conn.execute("PRAGMA foreign_keys = ON;")
+    return conn
+
+
+def init_db(db_path: Path | None = None) -> Path:
+    target = db_path or get_settings().resolved_sqlite_path
+    conn = get_db_connection(target)
+    try:
+        conn.executescript(SCHEMA_SQL)
+        conn.commit()
+    finally:
+        conn.close()
+    return target
+
+
+def check_db_status(db_path: Path | None = None) -> Tuple[bool, Dict[str, int]]:
+    """Return connectivity flag and current row counts for core tables."""
+    target = db_path or get_settings().resolved_sqlite_path
+    tables = ("users", "events", "investigations", "documents")
+    counts: Dict[str, int] = {}
+    conn = get_db_connection(target)
+    try:
+        for table in tables:
+            row = conn.execute(f"SELECT COUNT(*) AS total FROM {table}").fetchone()
+            counts[table] = int(row["total"]) if row else 0
+        return True, counts
+    finally:
+        conn.close()
