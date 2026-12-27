@@ -68,6 +68,19 @@ CREATE TABLE IF NOT EXISTS documents (
     is_synthetic INTEGER NOT NULL DEFAULT 1,
     created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ', 'now'))
 );
+
+CREATE TABLE IF NOT EXISTS audit_logs (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    actor_email TEXT,
+    action TEXT NOT NULL,
+    resource_type TEXT NOT NULL,
+    resource_id TEXT,
+    details_json TEXT NOT NULL DEFAULT '{}',
+    created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ', 'now'))
+);
+
+CREATE INDEX IF NOT EXISTS idx_audit_created_at ON audit_logs(created_at);
+CREATE INDEX IF NOT EXISTS idx_audit_resource ON audit_logs(resource_type, resource_id);
 """
 
 
@@ -94,7 +107,7 @@ def init_db(db_path: Path | None = None) -> Path:
 def check_db_status(db_path: Path | None = None) -> Tuple[bool, Dict[str, int]]:
     """Return connectivity flag and current row counts for core tables."""
     target = db_path or get_settings().resolved_sqlite_path
-    tables = ("users", "events", "investigations", "documents")
+    tables = ("users", "events", "investigations", "documents", "audit_logs")
     counts: Dict[str, int] = {}
     conn = get_db_connection(target)
     try:

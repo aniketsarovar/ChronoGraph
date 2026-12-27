@@ -4,6 +4,7 @@ from fastapi import APIRouter
 
 from app.core.config import get_settings
 from app.core.database import check_db_status
+from app.graph.adapter import neo4j_is_configured
 
 router = APIRouter(tags=["Health"])
 
@@ -12,6 +13,7 @@ router = APIRouter(tags=["Health"])
 def health_check():
     settings = get_settings()
     sqlite_ok, table_counts = check_db_status()
+    neo4j_ready = neo4j_is_configured()
 
     return {
         "status": "ok" if sqlite_ok else "degraded",
@@ -24,7 +26,7 @@ def health_check():
                 "tables": table_counts,
             },
             "neo4j": {
-                "status": "not_configured",
+                "status": "configured" if neo4j_ready else "local_graph_fallback",
                 "scheduled_day": 11,
             },
             "chromadb": {

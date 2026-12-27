@@ -1,4 +1,4 @@
-"""Smoke tests for Day 6 FastAPI backend and SQLite initialization."""
+"""Smoke tests for FastAPI backend and SQLite initialization."""
 
 from fastapi.testclient import TestClient
 
@@ -40,7 +40,8 @@ def test_health_endpoint_reports_sqlite_and_pending_services(tmp_path, monkeypat
         "events": 0,
         "investigations": 0,
         "documents": 0,
+        "audit_logs": 0,
     }
-    assert payload["services"]["neo4j"]["status"] == "not_configured"
+    assert payload["services"]["neo4j"]["status"] == "local_graph_fallback"
     assert payload["services"]["chromadb"]["status"] == "not_configured"
     assert payload["services"]["llm"]["status"] == "demo_mode"

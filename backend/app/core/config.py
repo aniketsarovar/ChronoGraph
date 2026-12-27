@@ -18,6 +18,9 @@ class Settings(BaseSettings):
     app_name: str = "ChronoGraph"
     app_env: str = "development"
     demo_mode: bool = True
+    secret_key: str = ""
+    jwt_algorithm: str = "HS256"
+    jwt_expire_minutes: int = 720
 
     backend_host: str = "127.0.0.1"
     backend_port: int = 8000

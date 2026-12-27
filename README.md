@@ -52,7 +52,7 @@ FastAPI Backend (Python + Pydantic)
 
 - **Node.js** & **npm** (detected locally: Node `v26.13.1`, npm `11.20.0`)
 - **Git** (detected locally: `2.56.1.windows.1`)
-- **Python 3.12** (recommended — not yet installed on PATH; required starting Day 6)
+- **Python 3.12** (installed via `uv` inside `backend/.venv`)
 - **Neo4j** (AuraDB Free, Neo4j Desktop, or Docker Desktop — required starting Day 11)
 - **LLM API Key** (optional; Gemini or configurable provider — required for live AI mode starting Day 16)
 
@@ -60,7 +60,7 @@ FastAPI Backend (Python + Pydantic)
 
 ## Development Status
 
-Currently on **Day 6: Initialize FastAPI backend**. Both the React + Vite frontend (`frontend/`) and the FastAPI + SQLite backend (`backend/`) are runnable locally. REST CRUD endpoints, Neo4j, ChromaDB, and GraphRAG follow the 20-day roadmap tracked in [DEVELOPMENT_LOG.md](DEVELOPMENT_LOG.md).
+Currently on **Day 7: Initial REST API endpoints & AI Incident Reconstruction**. The app now includes JWT authentication (`register`, `login`, `logout`, `audit_logs`), SQLite Events CRUD + idempotent synthetic sample seeding, a local temporal graph adapter (Neo4j-compatible), and **Feature 1: AI Incident Reconstruction** (`/reconstruction`, deterministic Demo Mode + configurable Gemini API). Interactive Replay, Copilot, Anomaly Detection, and Evidence Vault follow next.
 
 ### Quick Start (Frontend)
 

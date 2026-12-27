@@ -158,7 +158,41 @@
 **Bugs / Blockers:**
 - None blocking. Note: Starlette emitted a deprecation warning recommending `httpx2` with `TestClient` (tests pass cleanly).
 
-**Commit Status:** `1 / 1` commit used on `2026-12-26` (`Day 6: Initialize FastAPI backend`).
+**Commit Status:** `1 / 1` commit used on `2026-12-26` (`d661e61` — `Day 6: Initialize FastAPI backend`).
+
+---
+
+### Day 7 — 2026-12-27 (Initial REST API endpoints & AI Incident Reconstruction)
+**Status:** Verified and committed (`Day 7: Add auth, events API, and incident reconstruction` on `Aniket1`)
+
+**Completed:**
+- Shared Foundation:
+  - Installed `pyjwt` (`2.15.1`) in `backend/.venv` and added `backend/app/core/security.py` (PBKDF2-HMAC-SHA256 password hashing, JWT bearer auth, `record_audit_log`).
+  - Extended SQLite schema (`backend/app/core/database.py`) with `audit_logs` table (no database migration; kept SQLite).
+  - Created `backend/app/graph/adapter.py` (Neo4j configuration check + local temporal graph builder with `FOLLOWED_BY` and `TRIGGERED` edges).
+  - Added Pydantic schemas (`schemas/auth.py`, `schemas/events.py`), `services/events_service.py`, `api/auth.py` (register/login/logout/me/audit-logs), and `api/events.py` (CRUD + filters + idempotent `/api/events/seed`).
+  - Added frontend REST client (`frontend/src/services/api.js`), `AuthContext.jsx`, `AuthPage.jsx`, and Sign In / Sign Out controls in `Topbar.jsx`.
+  - Updated `frontend/src/services/config.js` (`currentDay: 7`) and `README.md`.
+- Feature 1 — AI Incident Reconstruction:
+  - Created `backend/app/services/reconstruction_service.py` (union-find temporal clustering, before/during/after phase split, documented rule-based risk score, deterministic Demo Mode engine + optional Gemini REST adapter).
+  - Created `backend/app/api/reconstruction.py` (`GET /api/reconstruction`, `GET /api/reconstruction/{incident_id}`).
+  - Created `frontend/src/pages/ReconstructionPage.jsx` and wired `/reconstruction` route + sidebar nav entry.
+  - Added `backend/tests/test_auth_events.py` and `backend/tests/test_reconstruction.py`.
+
+**Verification:**
+- `backend/.venv/Scripts/python.exe -m pytest -v`: **`7 passed, 1 warning in 9.11s`** (`test_auth_events.py`, `test_health.py`, `test_reconstruction.py`).
+- `npm --prefix frontend run build`: succeeded (`dist/` built in 31.44s, 0 errors; `index-BEhxtJCu.js` 777.04 kB, Rollup >500 kB chunk note logged).
+
+**Pending:**
+- Feature 2: Interactive Incident Replay (`/replay` with Play/Pause, Next/Prev, slider, speed selector, filters, and React Flow entity subgraph).
+- Feature 3: AI Investigation Copilot (ChromaDB + GraphRAG + Gemini/Demo Mode).
+- Feature 4: Smart Anomaly Detection Engine.
+- Feature 5: Digital Evidence Vault (SHA-256 verification + audit logs).
+
+**Bugs / Blockers:**
+- None blocking. Note: Starlette emits a deprecation warning recommending `httpx2` with `TestClient`, and Rollup notes >500 kB main frontend bundle chunk.
+
+**Commit Status:** `1 / 1` commit used on `2026-12-27` (`Day 7: Add auth, events API, and incident reconstruction`).
 
 ---
 
@@ -169,8 +203,8 @@
 - [x] Day 3: React + Vite frontend setup (`e1d7497`)
 - [x] Day 4: Dashboard layout and sidebar (`0110c6d`)
 - [x] Day 5: Dashboard cards and analytics (`4eb09f6`)
-- [x] Day 6: FastAPI backend setup
-- [ ] Day 7: Initial REST API endpoints
+- [x] Day 6: FastAPI backend setup (`d661e61`)
+- [x] Day 7: Initial REST API endpoints
 - [ ] Day 8: Event management module
 - [ ] Day 9: CSV and JSON ingestion
 - [ ] Day 10: Temporal event timeline

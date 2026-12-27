@@ -4,6 +4,7 @@ import {
   CalendarClock,
   FileBarChart2,
   FolderKanban,
+  GitMerge,
   LayoutDashboard,
   Share2,
   Upload,
@@ -65,6 +66,15 @@ export const NAV_GROUPS = [
     id: 'investigation',
     label: 'Investigation',
     items: [
+      {
+        path: '/reconstruction',
+        label: 'Incident Reconstruction',
+        shortLabel: 'Reconstruction',
+        icon: GitMerge,
+        status: 'active',
+        description:
+          'Chronological incident clustering with before/during/after analysis and cited evidence.',
+      },
       {
         path: '/timeline',
         label: 'Temporal Timeline',
