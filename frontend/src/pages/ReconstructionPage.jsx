@@ -2,11 +2,14 @@ import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   AlertTriangle,
+  Clock,
   Database,
+  FileSearch,
   FlaskConical,
   GitBranch,
   HardDrive,
   Laptop,
+  LayoutGrid,
   Network,
   RefreshCw,
   ShieldAlert,
@@ -15,6 +18,16 @@ import {
 import { api } from '../services/api';
 import { useAuth } from '../context/AuthContext';
 import { StatusBadge } from '../components/StatusBadge';
+import { ExpandableTabs } from '../components/ui/expandable-tabs';
+
+const DETAIL_TABS = [
+  { title: 'All Views', icon: LayoutGrid, view: 'all' },
+  { type: 'separator' },
+  { title: 'Overview', icon: FileSearch, view: 'overview' },
+  { title: 'Sequence Rules', icon: AlertTriangle, view: 'rules' },
+  { title: 'Entities', icon: Network, view: 'entities' },
+  { title: 'Timeline', icon: Clock, view: 'timeline' },
+];
 
 const RISK_STYLE = {
   High: 'border-rose-500/35 bg-rose-500/10 text-rose-700 dark:text-rose-300',
@@ -68,6 +81,13 @@ export function ReconstructionPage() {
   const [seeding, setSeeding] = useState(false);
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
+  const [activeTabIndex, setActiveTabIndex] = useState(0);
+
+  const activeView = DETAIL_TABS[activeTabIndex]?.view || 'all';
+  const showOverview = activeView === 'all' || activeView === 'overview';
+  const showRules = activeView === 'all' || activeView === 'rules';
+  const showEntities = activeView === 'all' || activeView === 'entities';
+  const showTimeline = activeView === 'all' || activeView === 'timeline';
 
   const loadList = useCallback(async () => {
     setLoading(true);
@@ -285,7 +305,25 @@ export function ReconstructionPage() {
 
             {!detailLoading && detail && (
               <>
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <ExpandableTabs
+                    tabs={DETAIL_TABS}
+                    value={activeTabIndex}
+                    collapseOnOutsideClick={false}
+                    activeColor="text-sky-600 dark:text-sky-400"
+                    onChange={(index) => {
+                      if (index !== null && DETAIL_TABS[index]?.view) {
+                        setActiveTabIndex(index);
+                      }
+                    }}
+                  />
+                  <span className="font-mono text-[11px] text-muted-foreground">
+                    Showing: {DETAIL_TABS[activeTabIndex]?.title || 'All Views'}
+                  </span>
+                </div>
+
                 {/* Incident Overview Card */}
+                {showOverview && (
                 <section className="rounded-xl border border-border bg-card p-5 space-y-4">
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div>
@@ -355,9 +393,10 @@ export function ReconstructionPage() {
                     </div>
                   </div>
                 </section>
+                )}
 
                 {/* Suspicious Sequence Rules */}
-                {detail.patterns.length > 0 && (
+                {showRules && detail.patterns.length > 0 && (
                   <section className="rounded-xl border border-border bg-card p-5 space-y-3">
                     <div className="flex items-center gap-2">
                       <AlertTriangle className="h-4 w-4 text-amber-500" aria-hidden="true" />
@@ -379,7 +418,15 @@ export function ReconstructionPage() {
                   </section>
                 )}
 
+                {/* Suspicious Sequence Rules empty state when tab focused */}
+                {activeView === 'rules' && detail.patterns.length === 0 && (
+                  <section className="rounded-xl border border-border bg-card p-6 text-center text-sm text-muted-foreground">
+                    No suspicious sequence rules triggered for this incident.
+                  </section>
+                )}
+
                 {/* Involved Entities */}
+                {showEntities && (
                 <section className="rounded-xl border border-border bg-card p-5 space-y-4">
                   <h3 className="text-sm font-semibold">Involved Entities</h3>
                   <div className="grid gap-4 sm:grid-cols-2">
@@ -393,8 +440,10 @@ export function ReconstructionPage() {
                     />
                   </div>
                 </section>
+                )}
 
                 {/* Chronological Timeline + Evidence References */}
+                {showTimeline && (
                 <section className="rounded-xl border border-border bg-card p-5 space-y-4">
                   <div className="flex items-center justify-between gap-2">
                     <h3 className="text-sm font-semibold">
@@ -445,6 +494,7 @@ export function ReconstructionPage() {
                     ))}
                   </ol>
                 </section>
+                )}
               </>
             )}
           </div>

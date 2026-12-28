@@ -60,7 +60,7 @@ FastAPI Backend (Python + Pydantic)
 
 ## Development Status
 
-Currently on **Day 7: Initial REST API endpoints & AI Incident Reconstruction**. The app now includes JWT authentication (`register`, `login`, `logout`, `audit_logs`), SQLite Events CRUD + idempotent synthetic sample seeding, a local temporal graph adapter (Neo4j-compatible), and **Feature 1: AI Incident Reconstruction** (`/reconstruction`, deterministic Demo Mode + configurable Gemini API). Interactive Replay, Copilot, Anomaly Detection, and Evidence Vault follow next.
+Currently on **Day 8: Interactive Incident Replay & Expandable Tabs**. ChronoGraph now includes JWT auth with audit logging, SQLite Events CRUD/filter/seed + `/api/events/graph`, **Feature 1: AI Incident Reconstruction** (`/reconstruction` with `ExpandableTabs` section switching), and **Feature 2: Interactive Incident Replay** (`/replay` with Play/Pause, slider, speed selector, filters, and live **React Flow** entity subgraph). Copilot (ChromaDB + GraphRAG), Anomaly Detection, and Evidence Vault follow next.
 
 ### Quick Start (Frontend)
 

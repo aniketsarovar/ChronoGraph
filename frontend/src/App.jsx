@@ -6,6 +6,7 @@ import { HomePage } from './pages/HomePage';
 import { ModulePreviewPage } from './pages/ModulePreviewPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { ReconstructionPage } from './pages/ReconstructionPage';
+import { ReplayPage } from './pages/ReplayPage';
 import { PLANNED_NAV_ITEMS } from './services/navigation';
 
 export default function App() {
@@ -17,6 +18,7 @@ export default function App() {
             <Route path="/" element={<HomePage />} />
             <Route path="/auth" element={<AuthPage />} />
             <Route path="/reconstruction" element={<ReconstructionPage />} />
+            <Route path="/replay" element={<ReplayPage />} />
             {PLANNED_NAV_ITEMS.map((item) => (
               <Route
                 key={item.path}

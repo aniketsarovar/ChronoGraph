@@ -6,6 +6,7 @@ import {
   FolderKanban,
   GitMerge,
   LayoutDashboard,
+  PlayCircle,
   Share2,
   Upload,
 } from 'lucide-react';
@@ -74,6 +75,15 @@ export const NAV_GROUPS = [
         status: 'active',
         description:
           'Chronological incident clustering with before/during/after analysis and cited evidence.',
+      },
+      {
+        path: '/replay',
+        label: 'Incident Replay',
+        shortLabel: 'Replay',
+        icon: PlayCircle,
+        status: 'active',
+        description:
+          'Interactive step-by-step playback of stored events with live React Flow entity subgraph.',
       },
       {
         path: '/timeline',

@@ -192,7 +192,35 @@
 **Bugs / Blockers:**
 - None blocking. Note: Starlette emits a deprecation warning recommending `httpx2` with `TestClient`, and Rollup notes >500 kB main frontend bundle chunk.
 
-**Commit Status:** `1 / 1` commit used on `2026-12-27` (`Day 7: Add auth, events API, and incident reconstruction`).
+**Commit Status:** `1 / 1` commit used on `2026-12-27` (`378d6a4` — `Day 7: Add auth, events API, and incident reconstruction`).
+
+---
+
+### Day 8 — 2026-12-28 (Interactive Incident Replay & ExpandableTabs UI)
+**Status:** Verified and committed (`Day 8: Add interactive incident replay and expandable tabs` on `Aniket1`)
+
+**Completed:**
+- Installed `usehooks-ts` in `frontend/`, added `frontend/src/lib/utils.js` (`cn` helper), and mapped `--color-primary` token in `frontend/src/index.css`.
+- Integrated `ExpandableTabs` (`frontend/src/components/ui/expandable-tabs.jsx`, adapted from `@victorwelander` on 21st.dev to React + Vite JS using already-installed `motion/react`) and wired it into `ReconstructionPage.jsx` as a real section switcher (`All Views`, `Overview`, `Sequence Rules`, `Entities`, `Timeline`).
+- Installed `@xyflow/react` in `frontend/` and added `GET /api/events/graph` (`backend/app/api/events.py`, reusing `build_temporal_graph`) with pytest coverage in `backend/tests/test_auth_events.py`.
+- Built **Feature 2: Interactive Incident Replay**:
+  - `frontend/src/components/ReplayGraph.jsx`: live React Flow subgraph displaying active event, actor (`PERFORMED`), device (`EXECUTED_ON`), IP (`FROM_IP`), file/resource (`ACCESSED`), application (`USED_APP`), and adjacent `FOLLOWED_BY` links.
+  - `frontend/src/pages/ReplayPage.jsx`: Play/Pause, Previous/Next, timeline scrubber slider, speed selector (`0.5×`, `1×`, `2×`, `4×`), backend event-type & time-range filters, metadata inspector, chronological strip, and honest empty states.
+- Wired `/replay` route, sidebar navigation entry, `api.eventsGraph`, `config.js` (`currentDay: 8`), and `README.md`.
+
+**Verification:**
+- `backend/.venv/Scripts/python.exe -m pytest -v`: **`7 passed, 1 warning in 16.12s`** (including new `/api/events/graph` & `event_type` filter assertions).
+- `npm --prefix frontend run build`: succeeded (`✓ 2690 modules transformed`, built in `54.15s`, 0 errors; `index-qSB9Z46g.js` 1,052.32 kB — Rollup >500 kB warning noted for later route code-splitting).
+
+**Pending:**
+- Feature 3: AI Investigation Copilot (ChromaDB + GraphRAG + Gemini/Demo Mode).
+- Feature 4: Smart Anomaly Detection Engine.
+- Feature 5: Digital Evidence Vault (SHA-256 verification + audit logs).
+
+**Bugs / Blockers:**
+- None blocking. Note: Starlette deprecation warning for `httpx2` and Rollup >500 kB chunk warning remain noted for later optimization.
+
+**Commit Status:** `1 / 1` commit used on `2026-12-28` (`Day 8: Add interactive incident replay and expandable tabs`).
 
 ---
 
@@ -204,8 +232,8 @@
 - [x] Day 4: Dashboard layout and sidebar (`0110c6d`)
 - [x] Day 5: Dashboard cards and analytics (`4eb09f6`)
 - [x] Day 6: FastAPI backend setup (`d661e61`)
-- [x] Day 7: Initial REST API endpoints
-- [ ] Day 8: Event management module
+- [x] Day 7: Initial REST API endpoints (`378d6a4`)
+- [x] Day 8: Event management module & interactive replay
 - [ ] Day 9: CSV and JSON ingestion
 - [ ] Day 10: Temporal event timeline
 - [ ] Day 11: Neo4j integration

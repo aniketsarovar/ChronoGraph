@@ -12,6 +12,7 @@
   --color-muted-foreground: var(--cg-text-muted);
   --color-border: var(--cg-border);
   --color-ring: var(--cg-ring);
+  --color-primary: var(--cg-accent);
 }
 
 @layer base {

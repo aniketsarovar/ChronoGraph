@@ -108,6 +108,21 @@ def test_events_seed_idempotent_and_crud(tmp_path, monkeypatch):
     assert filtered.status_code == 200
     assert filtered.json()["total"] == 2
 
+    # Temporal graph endpoint derives nodes and FOLLOWED_BY edges from SQLite events
+    graph_res = client.get("/api/events/graph")
+    assert graph_res.status_code == 200
+    graph_data = graph_res.json()
+    assert graph_data["total_events"] == 12
+    assert graph_data["node_count"] > 12
+    relations = {edge["relation"] for edge in graph_data["edges"]}
+    assert "PERFORMED" in relations
+    assert "FOLLOWED_BY" in relations
+
+    # Filtered graph respects event_type
+    alert_graph = client.get("/api/events/graph", params={"event_type": "alert"})
+    assert alert_graph.status_code == 200
+    assert alert_graph.json()["included_events"] == 2
+
     # Create, update, delete event
     created = client.post(
         "/api/events",

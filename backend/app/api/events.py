@@ -6,6 +6,7 @@ from typing import Optional
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 
 from app.core.security import get_current_user, record_audit_log
+from app.graph.adapter import build_temporal_graph
 from app.schemas.events import (
     EventCreate,
     EventListResponse,
@@ -66,6 +67,36 @@ def seed_synthetic_events(current_user: dict = Depends(get_current_user)):
         },
     )
     return SeedResponse(**result)
+
+
+@router.get("/graph")
+def get_events_graph(
+    search: Optional[str] = Query(default=None, max_length=120),
+    actor: Optional[str] = Query(default=None, max_length=128),
+    event_type: Optional[str] = Query(default=None, max_length=64),
+    severity: Optional[str] = Query(default=None, max_length=32),
+    from_ts: Optional[str] = Query(default=None, max_length=64),
+    to_ts: Optional[str] = Query(default=None, max_length=64),
+    limit: int = Query(default=200, ge=1, le=500),
+):
+    """Return temporal graph nodes and edges derived from filtered SQLite events."""
+    items, total = events_service.list_events(
+        search=search,
+        actor=actor,
+        event_type=event_type,
+        severity=severity,
+        from_ts=from_ts,
+        to_ts=to_ts,
+        order="asc",
+        limit=limit,
+        offset=0,
+    )
+    graph = build_temporal_graph(items)
+    return {
+        "total_events": total,
+        "included_events": len(items),
+        **graph,
+    }
 
 
 @router.get("/{event_id}", response_model=EventOut)

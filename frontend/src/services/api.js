@@ -94,6 +94,16 @@ export const api = {
     const suffix = qs.toString() ? `?${qs.toString()}` : '';
     return apiRequest(`/events${suffix}`);
   },
+  eventsGraph: (params = {}) => {
+    const qs = new URLSearchParams();
+    Object.entries(params).forEach(([k, v]) => {
+      if (v !== undefined && v !== null && String(v).trim() !== '') {
+        qs.set(k, String(v));
+      }
+    });
+    const suffix = qs.toString() ? `?${qs.toString()}` : '';
+    return apiRequest(`/events/graph${suffix}`);
+  },
   seedEvents: () => apiRequest('/events/seed', { method: 'POST' }),
   listReconstructions: () => apiRequest('/reconstruction'),
   getReconstruction: (incidentId) =>
