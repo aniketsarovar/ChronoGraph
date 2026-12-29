@@ -6,6 +6,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.api.auth import router as auth_router
+from app.api.copilot import router as copilot_router
 from app.api.events import router as events_router
 from app.api.health import router as health_router
 from app.api.reconstruction import router as reconstruction_router
@@ -54,6 +55,7 @@ def create_app() -> FastAPI:
     application.include_router(auth_router, prefix="/api")
     application.include_router(events_router, prefix="/api")
     application.include_router(reconstruction_router, prefix="/api")
+    application.include_router(copilot_router, prefix="/api")
     return application
 
 

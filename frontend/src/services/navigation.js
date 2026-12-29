@@ -142,18 +142,11 @@ export const NAV_GROUPS = [
       {
         path: '/chatbot',
         label: 'AI Investigator',
-        shortLabel: 'Chatbot',
+        shortLabel: 'Copilot',
         icon: BotMessageSquare,
-        status: 'planned',
-        targetDay: 'Day 16–18',
-        layers: ['Neo4j', 'ChromaDB', 'Temporal GraphRAG', 'LLM / Demo Mode'],
+        status: 'active',
         description:
-          'Ask natural-language forensic questions grounded in graph context, vector retrieval, and exact event IDs.',
-        capabilities: [
-          'Combines Neo4j graph traversal with ChromaDB semantic search',
-          'Separates confirmed retrieved evidence from AI interpretation',
-          'Clearly shows Demo Mode when no LLM API key is configured',
-        ],
+          'Temporal GraphRAG investigation copilot combining graph neighbors, ChromaDB vectors, and cited evidence.',
       },
       {
         path: '/reports',

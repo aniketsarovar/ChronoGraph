@@ -108,4 +108,22 @@ export const api = {
   listReconstructions: () => apiRequest('/reconstruction'),
   getReconstruction: (incidentId) =>
     apiRequest(`/reconstruction/${encodeURIComponent(incidentId)}`),
+  copilotStatus: () => apiRequest('/copilot/status'),
+  copilotInvestigations: () => apiRequest('/copilot/investigations'),
+  copilotIndex: () => apiRequest('/copilot/index', { method: 'POST' }),
+  copilotSessions: (investigationId = '') =>
+    apiRequest(
+      investigationId
+        ? `/copilot/sessions?investigation_id=${encodeURIComponent(investigationId)}`
+        : '/copilot/sessions'
+    ),
+  copilotCreateSession: (data) =>
+    apiRequest('/copilot/sessions', { method: 'POST', body: data }),
+  copilotGetSession: (sessionId) =>
+    apiRequest(`/copilot/sessions/${encodeURIComponent(sessionId)}`),
+  copilotDeleteSession: (sessionId) =>
+    apiRequest(`/copilot/sessions/${encodeURIComponent(sessionId)}`, {
+      method: 'DELETE',
+    }),
+  copilotAsk: (data) => apiRequest('/copilot/ask', { method: 'POST', body: data }),
 };

@@ -63,6 +63,13 @@ class Settings(BaseSettings):
         return path
 
     @property
+    def resolved_chroma_path(self) -> Path:
+        path = Path(self.chroma_persist_dir)
+        if not path.is_absolute():
+            path = (PROJECT_ROOT / path).resolve()
+        return path
+
+    @property
     def is_demo_mode(self) -> bool:
         """Stay in Demo Mode whenever explicitly enabled or no API key is set."""
         if self.demo_mode or self.llm_provider.lower() == "demo":

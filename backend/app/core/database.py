@@ -81,6 +81,31 @@ CREATE TABLE IF NOT EXISTS audit_logs (
 
 CREATE INDEX IF NOT EXISTS idx_audit_created_at ON audit_logs(created_at);
 CREATE INDEX IF NOT EXISTS idx_audit_resource ON audit_logs(resource_type, resource_id);
+
+CREATE TABLE IF NOT EXISTS chat_sessions (
+    id TEXT PRIMARY KEY,
+    title TEXT NOT NULL,
+    investigation_id TEXT,
+    created_by TEXT,
+    created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ', 'now')),
+    updated_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ', 'now')),
+    FOREIGN KEY (investigation_id) REFERENCES investigations(id) ON DELETE SET NULL
+);
+
+CREATE TABLE IF NOT EXISTS chat_messages (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    session_id TEXT NOT NULL,
+    role TEXT NOT NULL,
+    content TEXT NOT NULL,
+    mode TEXT NOT NULL DEFAULT 'demo_mode',
+    citations_json TEXT NOT NULL DEFAULT '[]',
+    entities_json TEXT NOT NULL DEFAULT '{}',
+    insufficient_evidence INTEGER NOT NULL DEFAULT 0,
+    created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ', 'now')),
+    FOREIGN KEY (session_id) REFERENCES chat_sessions(id) ON DELETE CASCADE
+);
+
+CREATE INDEX IF NOT EXISTS idx_chat_messages_session ON chat_messages(session_id, id);
 """
 
 
@@ -107,7 +132,7 @@ def init_db(db_path: Path | None = None) -> Path:
 def check_db_status(db_path: Path | None = None) -> Tuple[bool, Dict[str, int]]:
     """Return connectivity flag and current row counts for core tables."""
     target = db_path or get_settings().resolved_sqlite_path
-    tables = ("users", "events", "investigations", "documents", "audit_logs")
+    tables = ("users", "events", "investigations", "documents", "audit_logs", "chat_sessions", "chat_messages")
     counts: Dict[str, int] = {}
     conn = get_db_connection(target)
     try:

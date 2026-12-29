@@ -10,6 +10,7 @@ from app.main import create_app
 def _make_client(tmp_path, monkeypatch) -> TestClient:
     db_file = tmp_path / "test_chronograph.db"
     monkeypatch.setenv("SQLITE_DB_PATH", str(db_file))
+    monkeypatch.setenv("CHROMA_PERSIST_DIR", str(tmp_path / "chroma_test"))
     monkeypatch.setenv("LLM_PROVIDER", "demo")
     monkeypatch.setenv("DEMO_MODE", "true")
     config.get_settings.cache_clear()
@@ -41,7 +42,9 @@ def test_health_endpoint_reports_sqlite_and_pending_services(tmp_path, monkeypat
         "investigations": 0,
         "documents": 0,
         "audit_logs": 0,
+        "chat_sessions": 0,
+        "chat_messages": 0,
     }
     assert payload["services"]["neo4j"]["status"] == "local_graph_fallback"
-    assert payload["services"]["chromadb"]["status"] == "not_configured"
+    assert payload["services"]["chromadb"]["backend"] in ("chromadb", "local_lexical_fallback")
     assert payload["services"]["llm"]["status"] == "demo_mode"

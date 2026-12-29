@@ -220,7 +220,35 @@
 **Bugs / Blockers:**
 - None blocking. Note: Starlette deprecation warning for `httpx2` and Rollup >500 kB chunk warning remain noted for later optimization.
 
-**Commit Status:** `1 / 1` commit used on `2026-12-28` (`Day 8: Add interactive incident replay and expandable tabs`).
+**Commit Status:** `1 / 1` commit used on `2026-12-28` (`09cf5d5` — `Day 8: Add interactive incident replay and expandable tabs`).
+
+---
+
+### Day 9 — 2026-12-29 (AI Investigation Copilot — Temporal GraphRAG + ChromaDB)
+**Status:** Verified and committed (`Day 9: Add AI investigation copilot with ChromaDB GraphRAG` on `Aniket1`)
+
+**Completed:**
+- Installed `chromadb==1.5.9` in `backend/.venv` and added `chromadb>=0.5.0,<2.0.0` to `backend/requirements.txt`.
+- Extended SQLite schema (`backend/app/core/database.py`) with `chat_sessions` and `chat_messages` tables and added `resolved_chroma_path` in `backend/app/core/config.py`.
+- Created `backend/app/rag/vector_store.py` (embedded persistent ChromaDB collection with transparent lexical-cosine fallback when unindexed/unavailable; never fakes backend status).
+- Created `backend/app/rag/copilot.py` implementing hybrid Temporal GraphRAG (direct entity match + ChromaDB semantic search + `FOLLOWED_BY`/`TRIGGERED` temporal neighbors + canonical SQLite event hydration + strict insufficient-evidence refusal + Demo Mode / optional Gemini REST API).
+- Created `backend/app/api/copilot.py` (`/api/copilot/status`, `/investigations`, `/index`, `/sessions`, `/ask`) with JWT auth on mutations and audit logging; wired into `main.py` and updated `health.py` to report live ChromaDB backend status.
+- Added automated test suite `backend/tests/test_copilot.py` and updated `backend/tests/test_health.py`.
+- Built **Feature 3 UI**: `frontend/src/pages/CopilotPage.jsx` with session history sidebar, investigation scope selector, 7 starter questions, loading indicator, **Insufficient Evidence** cards, **Evidence Citations**, entity pills, vector indexing button, and Demo Mode status badges.
+- Wired `/chatbot`, `api.copilot*`, `navigation.js`, `config.js` (`currentDay: 9`), and `README.md`.
+
+**Verification:**
+- `backend/.venv/Scripts/python.exe -m pytest -v`: **`9 passed in 35.04s`** (0 warnings; covers auth, events, `/api/events/graph`, health + live ChromaDB status, reconstruction, and Copilot retrieval/history/insufficient-evidence refusal).
+- `npm --prefix frontend run build`: succeeded (`✓ 2691 modules transformed`, built in `58.20s`, 0 errors; `index-Xl-a7gru.js` 1,066.57 kB — Rollup >500 kB chunk note logged).
+
+**Pending:**
+- Feature 4: Smart Anomaly Detection Engine (`/anomalies`).
+- Feature 5: Digital Evidence Vault (`/evidence` with SHA-256 verification + audit logs).
+
+**Bugs / Blockers:**
+- None blocking. Note: Rollup >500 kB main chunk warning noted for later route code-splitting.
+
+**Commit Status:** `1 / 1` commit used on `2026-12-29` (`Day 9: Add AI investigation copilot with ChromaDB GraphRAG`).
 
 ---
 
@@ -233,7 +261,8 @@
 - [x] Day 5: Dashboard cards and analytics (`4eb09f6`)
 - [x] Day 6: FastAPI backend setup (`d661e61`)
 - [x] Day 7: Initial REST API endpoints (`378d6a4`)
-- [x] Day 8: Event management module & interactive replay
+- [x] Day 8: Event management module & interactive replay (`09cf5d5`)
+- [x] Day 9: AI Investigation Copilot (GraphRAG + ChromaDB)
 - [ ] Day 9: CSV and JSON ingestion
 - [ ] Day 10: Temporal event timeline
 - [ ] Day 11: Neo4j integration

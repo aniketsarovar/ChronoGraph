@@ -5,6 +5,7 @@ from fastapi import APIRouter
 from app.core.config import get_settings
 from app.core.database import check_db_status
 from app.graph.adapter import neo4j_is_configured
+from app.rag.vector_store import get_vector_status
 
 router = APIRouter(tags=["Health"])
 
@@ -14,6 +15,7 @@ def health_check():
     settings = get_settings()
     sqlite_ok, table_counts = check_db_status()
     neo4j_ready = neo4j_is_configured()
+    vector_info = get_vector_status()
 
     return {
         "status": "ok" if sqlite_ok else "degraded",
@@ -30,8 +32,9 @@ def health_check():
                 "scheduled_day": 11,
             },
             "chromadb": {
-                "status": "not_configured",
-                "scheduled_day": 14,
+                "status": vector_info["status"],
+                "backend": vector_info["backend"],
+                "indexed_items": vector_info["indexed_items"],
             },
             "llm": {
                 "provider": settings.llm_provider,
