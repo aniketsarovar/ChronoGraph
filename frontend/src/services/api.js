@@ -126,4 +126,20 @@ export const api = {
       method: 'DELETE',
     }),
   copilotAsk: (data) => apiRequest('/copilot/ask', { method: 'POST', body: data }),
+  listAnomalies: (params = {}) => {
+    const qs = new URLSearchParams();
+    Object.entries(params).forEach(([k, v]) => {
+      if (v !== undefined && v !== null && String(v).trim() !== '') {
+        qs.set(k, String(v));
+      }
+    });
+    const suffix = qs.toString() ? `?${qs.toString()}` : '';
+    return apiRequest(`/anomalies${suffix}`);
+  },
+  scanAnomalies: () => apiRequest('/anomalies/scan', { method: 'POST' }),
+  updateAnomalyStatus: (alertId, data) =>
+    apiRequest(`/anomalies/${encodeURIComponent(alertId)}/status`, {
+      method: 'PATCH',
+      body: data,
+    }),
 };

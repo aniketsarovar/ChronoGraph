@@ -106,6 +106,29 @@ CREATE TABLE IF NOT EXISTS chat_messages (
 );
 
 CREATE INDEX IF NOT EXISTS idx_chat_messages_session ON chat_messages(session_id, id);
+
+CREATE TABLE IF NOT EXISTS anomaly_alerts (
+    id TEXT PRIMARY KEY,
+    fingerprint TEXT NOT NULL UNIQUE,
+    rule_id TEXT NOT NULL,
+    title TEXT NOT NULL,
+    description TEXT NOT NULL,
+    risk_score INTEGER NOT NULL,
+    risk_level TEXT NOT NULL,
+    status TEXT NOT NULL DEFAULT 'open',
+    evidence_ids_json TEXT NOT NULL DEFAULT '[]',
+    entities_json TEXT NOT NULL DEFAULT '{}',
+    baseline_note TEXT NOT NULL DEFAULT '',
+    reviewer_note TEXT NOT NULL DEFAULT '',
+    reviewed_by TEXT,
+    reviewed_at TEXT,
+    is_synthetic INTEGER NOT NULL DEFAULT 1,
+    created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ', 'now')),
+    updated_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ', 'now'))
+);
+
+CREATE INDEX IF NOT EXISTS idx_anomaly_status ON anomaly_alerts(status);
+CREATE INDEX IF NOT EXISTS idx_anomaly_risk ON anomaly_alerts(risk_level);
 """
 
 
@@ -132,7 +155,16 @@ def init_db(db_path: Path | None = None) -> Path:
 def check_db_status(db_path: Path | None = None) -> Tuple[bool, Dict[str, int]]:
     """Return connectivity flag and current row counts for core tables."""
     target = db_path or get_settings().resolved_sqlite_path
-    tables = ("users", "events", "investigations", "documents", "audit_logs", "chat_sessions", "chat_messages")
+    tables = (
+        "users",
+        "events",
+        "investigations",
+        "documents",
+        "audit_logs",
+        "chat_sessions",
+        "chat_messages",
+        "anomaly_alerts",
+    )
     counts: Dict[str, int] = {}
     conn = get_db_connection(target)
     try:

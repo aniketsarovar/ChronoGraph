@@ -44,6 +44,7 @@ def test_health_endpoint_reports_sqlite_and_pending_services(tmp_path, monkeypat
         "audit_logs": 0,
         "chat_sessions": 0,
         "chat_messages": 0,
+        "anomaly_alerts": 0,
     }
     assert payload["services"]["neo4j"]["status"] == "local_graph_fallback"
     assert payload["services"]["chromadb"]["backend"] in ("chromadb", "local_lexical_fallback")

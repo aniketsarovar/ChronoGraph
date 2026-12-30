@@ -7,6 +7,7 @@ import {
   GitMerge,
   LayoutDashboard,
   PlayCircle,
+  ScanSearch,
   Share2,
   Upload,
 } from 'lucide-react';
@@ -84,6 +85,15 @@ export const NAV_GROUPS = [
         status: 'active',
         description:
           'Interactive step-by-step playback of stored events with live React Flow entity subgraph.',
+      },
+      {
+        path: '/anomalies',
+        label: 'Anomaly Detection',
+        shortLabel: 'Anomalies',
+        icon: ScanSearch,
+        status: 'active',
+        description:
+          'Explainable rule-based suspicious activity alerts with deduplication and investigator triage.',
       },
       {
         path: '/timeline',

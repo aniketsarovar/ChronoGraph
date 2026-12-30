@@ -248,7 +248,34 @@
 **Bugs / Blockers:**
 - None blocking. Note: Rollup >500 kB main chunk warning noted for later route code-splitting.
 
-**Commit Status:** `1 / 1` commit used on `2026-12-29` (`Day 9: Add AI investigation copilot with ChromaDB GraphRAG`).
+**Commit Status:** `1 / 1` commit used on `2026-12-29` (`6ac519c` — `Day 9: Add AI investigation copilot with ChromaDB GraphRAG`).
+
+---
+
+### Day 10 — 2026-12-30 (Smart Anomaly Detection Engine)
+**Status:** Verified and committed (`Day 10: Add smart anomaly detection engine` on `Aniket1`)
+
+**Completed:**
+- Extended SQLite schema (`backend/app/core/database.py`) with `anomaly_alerts` table featuring a unique SHA-256 `fingerprint` constraint to prevent duplicate alerts on repeated scans.
+- Built explainable rule engine `backend/app/services/anomaly_service.py` covering 7 transparent rules (`repeated_failed_logins`, `failed_login_then_success`, `off_hours_login`, `multiple_sensitive_accesses`, `external_file_upload`, `suspicious_exfiltration_sequence`, `dlp_policy_triggered`) with explicit historical baseline disclosure.
+- Created `backend/app/api/anomalies.py` (`GET /api/anomalies`, `POST /api/anomalies/scan`, `GET /api/anomalies/{alert_id}`, `PATCH /api/anomalies/{alert_id}/status`) with JWT auth on mutations and `audit_logs` tracking; wired into `main.py`.
+- Added automated test suite `backend/tests/test_anomalies.py` (empty scan, benign events not flagged, deduplication, status triage, auth checks, audit logs) and updated `backend/tests/test_health.py`.
+- Built **Feature 4 UI**: `frontend/src/pages/AnomaliesPage.jsx` with KPI risk cards, baseline limitation banner, filters, suspicious activity table, detail inspector, and **Reviewed / Confirm / Dismiss** actions persisting in SQLite.
+- Wired `/anomalies`, `api.*Anomalies`, `navigation.js`, `config.js` (`currentDay: 10`), and `README.md`.
+- Diagnosed ChromaDB runtime fallback observed on 2026-12-29: `ImportError: DLL load failed while importing chromadb_rust_bindings` (Windows runtime missing native VC++ Redistributable DLLs); honest `local_lexical_fallback` keeps Copilot working cleanly until VC++ Redistributable is installed.
+
+**Verification:**
+- `backend/.venv/Scripts/python.exe -m pytest -v`: **`11 passed in 26.09s`** (0 warnings; covers auth, events, `/api/events/graph`, health, reconstruction, Copilot GraphRAG, and anomaly rules/deduplication/triage).
+- `npm --prefix frontend run build`: succeeded (`✓ 2692 modules transformed`, built in `51.55s`, 0 errors; `index-yH7QdFnH.js` 1,080.94 kB — Rollup >500 kB chunk note logged).
+
+**Pending:**
+- Feature 5: Digital Evidence Vault (`/evidence` with SHA-256 verification, file uploads, and audit history).
+- Optional environment fix: install Microsoft Visual C++ 2015–2022 Redistributable (x64) to enable native `chromadb_rust_bindings` on Windows.
+
+**Bugs / Blockers:**
+- Known environment note: `chromadb_rust_bindings` DLL missing on Windows host (gracefully handled by `local_lexical_fallback`).
+
+**Commit Status:** `1 / 1` commit used on `2026-12-30` (`Day 10: Add smart anomaly detection engine`).
 
 ---
 
@@ -262,7 +289,8 @@
 - [x] Day 6: FastAPI backend setup (`d661e61`)
 - [x] Day 7: Initial REST API endpoints (`378d6a4`)
 - [x] Day 8: Event management module & interactive replay (`09cf5d5`)
-- [x] Day 9: AI Investigation Copilot (GraphRAG + ChromaDB)
+- [x] Day 9: AI Investigation Copilot (GraphRAG + ChromaDB) (`6ac519c`)
+- [x] Day 10: Smart Anomaly Detection Engine
 - [ ] Day 9: CSV and JSON ingestion
 - [ ] Day 10: Temporal event timeline
 - [ ] Day 11: Neo4j integration

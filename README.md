@@ -60,7 +60,7 @@ FastAPI Backend (Python + Pydantic)
 
 ## Development Status
 
-Currently on **Day 9: AI Investigation Copilot (Temporal GraphRAG + ChromaDB)**. ChronoGraph now includes JWT auth with audit logging, SQLite Events CRUD/filter/seed + `/api/events/graph`, **Feature 1: AI Incident Reconstruction** (`/reconstruction`), **Feature 2: Interactive Incident Replay** (`/replay` + React Flow), and **Feature 3: AI Investigation Copilot** (`/chatbot` with embedded **ChromaDB**, temporal graph neighbors, persistent chat history, evidence citations, and Demo Mode / configurable Gemini API). Anomaly Detection and Evidence Vault follow next.
+Currently on **Day 10: Smart Anomaly Detection Engine**. ChronoGraph now includes JWT auth with audit logging, SQLite Events CRUD/filter/seed + `/api/events/graph`, **Feature 1: AI Incident Reconstruction** (`/reconstruction`), **Feature 2: Interactive Incident Replay** (`/replay` + React Flow), **Feature 3: AI Investigation Copilot** (`/chatbot`), and **Feature 4: Smart Anomaly Detection** (`/anomalies` with transparent rules, SHA-256 alert deduplication, baseline disclosure, and triage workflow). **Feature 5: Digital Evidence Vault** follows next.
 
 ### Quick Start (Frontend)
 
